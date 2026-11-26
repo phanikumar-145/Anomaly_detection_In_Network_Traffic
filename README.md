@@ -1,248 +1,150 @@
-# Network Traffic Anomaly Detection Using Machine Learning
+# Network Traffic Anomaly Detection
+
+A machine-learning-based network intrusion detection project that classifies network traffic as normal or anomalous. The project includes a Streamlit dashboard for exploring the dataset, reviewing preprocessing steps, analyzing selected test samples, and viewing model analytics.
 
 ## Project Overview
 
-This project is a machine learning-based Network Intrusion Detection System (NIDS) designed to identify suspicious network traffic and distinguish normal connections from potential attacks.
+The application is built around the KDD Cup 1999 network intrusion detection dataset. The preprocessing code converts the original traffic labels into a binary target:
 
-The application uses a trained Random Forest classifier to analyze network traffic samples and predict whether the traffic is normal or malicious. It provides an interactive Streamlit dashboard for exploring the dataset, understanding preprocessing steps, reviewing model training results, and analyzing individual network traffic samples.
+- `0`: Normal traffic
+- `1`: Attack traffic
 
-## Key Features
+The training script compares three classification algorithms:
 
-- Network intrusion detection using machine learning.
-- Binary classification of network traffic as Normal or Attack.
-- Data preprocessing and feature engineering.
-- One-hot encoding of categorical features.
-- Min-Max scaling for numerical features.
-- Principal Component Analysis for dimensionality reduction.
-- Training and comparison of multiple machine learning models.
-- Interactive dashboard built with Streamlit.
-- Packet analysis with attack probability and threat level.
-- Visual analytics and model evaluation.
-- SHAP-based explainable AI functionality in the analysis interface.
+- Random Forest
+- XGBoost
+- LightGBM
 
-## Technologies Used
+The Streamlit application loads the saved model and processed data to demonstrate predictions and model explanations.
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Data Processing | Pandas, NumPy |
-| Machine Learning | Scikit-learn |
-| Machine Learning Models | Random Forest, XGBoost, LightGBM |
-| Dimensionality Reduction | PCA |
-| Data Visualization | Plotly, Matplotlib |
-| Explainable AI | SHAP |
-| Web Application | Streamlit |
-| Model Serialization | Joblib |
+## Features
 
-## Dataset
+- Streamlit dashboard with multiple navigation pages.
+- Dataset overview and sample exploration.
+- Data preprocessing using one-hot encoding, Min-Max scaling, train-test splitting, and PCA.
+- Training script for comparing Random Forest, XGBoost, and LightGBM.
+- Binary classification of normal and attack traffic.
+- Packet/sample analysis using saved test data.
+- Prediction probability and threat-level display.
+- SHAP-based feature contribution visualizations.
+- Model analytics and prediction history during the application session.
 
-This project uses the KDD Cup 1999 Network Intrusion Detection Dataset.
+## Technology Stack
 
-The dataset contains network connection records with features describing connection duration, protocol type, service, source and destination bytes, login activity, connection errors, and other network characteristics.
+- Python
+- Streamlit
+- Pandas and NumPy
+- Scikit-learn
+- Random Forest
+- XGBoost
+- LightGBM
+- PCA
+- Plotly
+- SHAP
+- Matplotlib
+- Joblib
 
-The original attack labels are converted into two categories:
-
-| Label | Meaning |
-|---|---|
-| 0 | Normal Traffic |
-| 1 | Attack Traffic |
-
-The system focuses on binary classification rather than identifying individual attack categories.
-
-## Machine Learning Workflow
-
-### 1. Data Loading
-
-Load the network traffic dataset and assign the required column names.
-
-### 2. Data Preprocessing
-
-The preprocessing pipeline includes:
-
-- Converting attack labels into binary categories.
-- Applying one-hot encoding to categorical columns.
-- Applying Min-Max scaling to numerical features.
-- Splitting the dataset into training and testing sets.
-
-### 3. Dimensionality Reduction
-
-Principal Component Analysis (PCA) reduces the number of input features while retaining 95% of the variance.
-
-### 4. Class Balancing
-
-The training dataset is balanced through oversampling of the minority class.
-
-### 5. Model Training
-
-The project compares three machine learning algorithms:
-
-- Random Forest Classifier
-- XGBoost Classifier
-- LightGBM Classifier
-
-### 6. Model Evaluation
-
-The models are evaluated using:
-
-- Accuracy
-- F1-score
-- Classification report
-
-The training script compares model performance and saves the trained models.
-
-### 7. Network Traffic Prediction
-
-The Streamlit application loads the saved Random Forest model and predicts whether a selected network traffic sample is normal or an attack.
-
-## Application Features
-
-### Problem Statement
-
-Introduces the network security problem and explains the purpose of the intrusion detection system.
-
-### Dataset Information
-
-Displays dataset information, feature categories, class distribution, and sample records.
-
-### Dataset Preprocessing
-
-Explains the preprocessing pipeline, feature scaling, dimensionality reduction, and class balancing.
-
-### Model Training
-
-Provides the model training and performance analysis section.
-
-### Packet Analysis
-
-Allows users to select a random network traffic sample, normal traffic, or attack traffic.
-
-The application displays:
-
-- Predicted traffic category.
-- Attack probability.
-- Threat level.
-- Recommended action.
-- Prediction correctness compared with the actual label.
-- Probability distribution.
-
-The application uses the following threat-level rules:
-
-| Attack Probability | Threat Level | Suggested Action |
-|---|---|---|
-| Below 30% | Low | Allow |
-| 30% to below 70% | Moderate | Monitor |
-| 70% or above | High | Block |
-
-These are application-defined decision thresholds, not automatic network firewall actions.
-
-## Project Structure
+## Repository Structure
 
 ```text
 Anomaly_detection_In_Network_Traffic/
-|
 ├── data/
-|   └── KDDTrain+.csv
-|
 ├── models/
-|
 ├── src/
-|   ├── styles.py
-|   ├── model_loader.py
-|   ├── ui_components.py
-|   └── pages.py
-|
+│   ├── pages.py
+│   ├── model_loader.py
+│   ├── styles.py
+│   └── ui_components.py
 ├── app.py
 ├── data_processing.py
 ├── train_model.py
 ├── best_model.pkl
 ├── processed_data.pkl
-├── Anomaly_Detection_in_Network_Traffic_Using_Advanced_Machine_Learning_Techniques.pdf
+├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-## Installation and Setup
+The exact contents of the `data/` and `models/` directories may vary depending on the dataset and model files you keep locally.
 
-### 1. Clone the Repository
+## Setup
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/phanikumar-145/Anomaly_detection_In_Network_Traffic.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
 cd Anomaly_detection_In_Network_Traffic
 ```
 
-### 3. Create a Virtual Environment
+### 2. Create a virtual environment
 
-```bash
-python -m venv venv
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-Activate it on Windows:
+**macOS/Linux**
 
 ```bash
-venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate
 ```
 
-### 4. Install Dependencies
-
-Install the libraries used by the project:
+### 3. Install dependencies
 
 ```bash
-pip install streamlit pandas numpy scikit-learn joblib xgboost lightgbm plotly matplotlib pillow shap
+pip install -r requirements.txt
 ```
 
-### 5. Prepare the Dataset and Model Files
-
-Place the KDDTrain+.csv dataset in the data directory.
-
-The application also requires the saved model and processed dataset files:
-
-- best_model.pkl
-- processed_data.pkl
-
-The repository includes these saved files. Ensure they are available in the expected locations before starting the application.
-
-### 6. Run the Application
+### 4. Run the Streamlit application
 
 ```bash
 streamlit run app.py
 ```
 
-The Streamlit application will open in your browser.
+Streamlit will print a local URL in the terminal. Open that URL in your browser.
 
-## Model Prediction
+## Data Preparation and Model Training
 
-The trained Random Forest classifier produces predictions and probability estimates for network traffic samples.
+The repository includes separate scripts for preprocessing and model training:
 
-The application interprets the prediction as:
+```bash
+python data_processing.py
+python train_model.py
+```
 
-- Normal Traffic: The model classifies the network connection as normal.
-- Attack Traffic: The model classifies the network connection as potentially malicious.
+Run these only after checking and correcting the dataset and output paths in the scripts. The current scripts contain machine-specific Windows paths, so they will not work on another computer without path changes.
 
-The attack probability is used to determine the displayed threat level and suggested action.
+The training script expects the processed training data in the location configured inside `train_model.py`. The Streamlit application expects `best_model.pkl` and `processed_data.pkl` to be available at the project root, as used by `src/model_loader.py`.
 
-## Future Improvements
+## Application Pages
 
-- Support live network traffic monitoring.
-- Add real-time packet capture and analysis.
-- Identify individual attack categories instead of binary classification.
-- Improve model evaluation using precision, recall, ROC-AUC, and confusion matrices.
-- Add more recent network traffic datasets.
-- Improve model explainability with detailed SHAP visualizations.
-- Add alert notifications for suspicious network activity.
-- Deploy the application for centralized network monitoring.
+- **Problem Statement:** Describes the network intrusion detection objective.
+- **Dataset Information:** Shows dataset details, class distribution, and sample records.
+- **Dataset Preprocessing:** Explains encoding, scaling, PCA, and class balancing.
+- **Model Training / Analytics:** Displays model performance information.
+- **Packet Analysis:** Selects a sample from the saved test set, predicts whether it is normal or an attack, and displays probability and SHAP explanations.
+
+## Important Implementation Notes
+
+- The current application analyzes selected samples from the saved test dataset. It does not capture live packets from a network interface.
+- The preprocessing script currently uses an absolute Windows dataset path. Replace it with a relative or configurable path before running it on another machine.
+- The training script also uses an absolute Windows path for its processed-data input.
+- The Streamlit app loads `best_model.pkl` and `processed_data.pkl` from the repository root. Keep these files available when running the dashboard.
+- The displayed accuracy and other performance figures are values currently written into the dashboard code. Re-evaluate the model on the intended test set before presenting them as independently verified results.
+- Pickle files should only be loaded from trusted sources because deserializing untrusted pickle files can execute code.
+
+## Suggested Improvements
+
+- Replace machine-specific paths with configurable paths based on `pathlib`.
+- Save the fitted scaler, PCA transformer, and feature-column mapping together with the model so inference uses exactly the same preprocessing.
+- Add a reproducible evaluation report with precision, recall, F1-score, and a confusion matrix.
+- Add tests for preprocessing and prediction.
+- Add a supported way to upload a network-flow CSV for batch analysis.
+- Consider a deployment-safe model artifact format and document model/data versions.
 
 ## Disclaimer
 
-This project is developed for educational and research purposes. Model predictions should not be treated as a replacement for professional network security systems. The suggested Allow, Monitor, and Block actions are displayed by the application and do not directly control network traffic.
-
-## Author
-
-**Phani Kumar**
-
-AI/ML and Generative AI Developer
-
-GitHub: https://github.com/phanikumar-145
+This is an educational machine-learning demonstration. Its predictions and suggested threat levels should not be used as the sole basis for real-world network blocking or security decisions.

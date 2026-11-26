@@ -1,0 +1,35 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Local data and generated model artifacts
+# Keep the tracked project artifacts already committed to GitHub.
+# Uncomment these if you do not want to track future local copies:
+# data/*.csv
+# *.joblib
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
